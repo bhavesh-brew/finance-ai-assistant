@@ -1,0 +1,89 @@
+body {
+
+    font-family: Arial;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+
+}
+
+.container {
+
+    width: 70%;
+    margin: auto;
+    margin-top: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+
+}
+
+h1 {
+
+    text-align: center;
+    color: #2c3e50;
+
+}
+
+form {
+
+    margin-top: 30px;
+    text-align: center;
+
+}
+
+input {
+
+    padding: 10px;
+    margin: 10px;
+    width: 200px;
+
+}
+
+button {
+
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+
+}
+
+button:hover {
+
+    background-color: #2980b9;
+
+}
+
+.expense-box {
+
+    margin-top: 30px;
+
+}
+
+ul {
+
+    list-style: none;
+    padding: 0;
+
+}
+
+li {
+
+    background: #ecf0f1;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+
+}
+
+.total {
+
+    color: green;
+    font-size: 25px;
+    text-align: center;
+
+}

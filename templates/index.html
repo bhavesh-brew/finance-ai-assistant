@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Personal Finance AI Assistant</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Personal Finance AI Assistant</h1>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="category"
+                placeholder="Enter Category"
+                required
+            >
+
+            <input
+                type="number"
+                name="amount"
+                placeholder="Enter Amount"
+                required
+            >
+
+            <button type="submit">
+                Add Expense
+            </button>
+
+        </form>
+
+        <div class="expense-box">
+
+            <h2 class="total">
+                Total Expense: ₹{{ total }}
+            </h2>
+
+            <h3>Expense History</h3>
+
+            <ul>
+
+                {% for expense in expenses %}
+
+                    <li>
+                        {{ expense.category }} :
+                        ₹{{ expense.amount }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <hr>
+
+        <h2>AI Financial Suggestions</h2>
+
+        <ul>
+
+            {% for suggestion in suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <hr>
+
+        <h2>Predicted Next Expense</h2>
+
+        <h3>
+            ₹{{ predicted_expense }}
+        </h3>
+
+        <hr>
+
+        <a href="/download">
+
+            <button>
+                Download Expense Report
+            </button>
+
+        </a>
+
+        <hr>
+
+        <h2>Expense Analysis Chart</h2>
+
+        <canvas id="expenseChart"></canvas>
+
+    </div>
+
+    <script>
+
+        const ctx = document.getElementById('expenseChart');
+
+        new Chart(ctx, {
+
+            type: 'pie',
+
+            data: {
+
+                labels: {{ categories | tojson }},
+
+                datasets: [{
+
+                    label: 'Expenses',
+
+                    data: {{ amounts | tojson }}
+
+                }]
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
